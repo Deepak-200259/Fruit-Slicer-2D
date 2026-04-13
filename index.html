@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Fruit Slicer Game</title>
+    <!-- Bungee font for countdown -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Countdown Overlay (hidden by default, shown by JS when countdown starts) -->
+    <div class="countdown-overlay hidden" id="countdownOverlay">
+      <div class="countdown-number" id="countdownNumber">3</div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div class="game-over-overlay hidden" id="gameOverScreen">
+      <div class="game-over-content">
+        <h1 class="game-over-title">GAME OVER</h1>
+        <div class="final-score-box">
+          <span class="final-score-label">YOUR SCORE</span>
+          <span class="final-score-value" id="finalScore">0</span>
+        </div>
+        <button class="go-home-btn" id="restartBtn">Restart</button>
+      </div>
+    </div>
+
+    <!-- Score Display -->
+    <div id="scoreDisplay" class="score-display">
+      <span class="score-label">SCORE</span>
+      <span class="score-value" id="currentScore">0</span>
+    </div>
+
+    <!-- Timer Display -->
+    <div id="timerDisplay" class="timer-display">
+      <span class="timer-label">TIME</span>
+      <span class="timer-value" id="currentTime">1:30</span>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+    <script type="module" src="./config.js"></script>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

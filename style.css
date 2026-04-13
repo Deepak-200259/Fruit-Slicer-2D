@@ -1,0 +1,525 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-overflow-scrolling: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: url("https://cdn.pixelsurf.ai/templates_asset_configurations/fruit_slicer_2d/images/board_wood_regular.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  color: var(--text-color, white);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  -webkit-overflow-scrolling: none;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* ============================================================================
+   Countdown Overlay
+   ============================================================================ */
+.countdown-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 500;
+}
+
+.countdown-overlay.hidden {
+  display: none;
+}
+
+.countdown-number {
+  font-family: "Bungee", "Arial Black", sans-serif;
+  font-size: 100px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 3px 3px 0px #000;
+  animation: countdownPulse 0.5s ease-out;
+}
+
+@keyframes countdownPulse {
+  0% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive countdown */
+@media (max-width: 768px) {
+  .countdown-number {
+    font-size: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .countdown-number {
+    font-size: 80px;
+  }
+}
+
+/* ============================================================================
+   Game Over Screen
+   ============================================================================ */
+.game-over-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 600;
+}
+
+.game-over-overlay.hidden {
+  display: none;
+}
+
+.game-over-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.game-over-title {
+  font-family: "Bungee", "Arial Black", sans-serif;
+  font-size: clamp(3rem, 10vw, 5rem);
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 107, 107, 0.8),
+    0 0 40px rgba(255, 107, 107, 0.4), 4px 4px 0px #b34a42;
+  margin: 0;
+  animation: gameOverPulse 2s ease-in-out infinite;
+}
+
+@keyframes gameOverPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.final-score-box {
+  background: #b34a42;
+  padding: 0;
+  border-radius: 24px;
+  border: 3px solid #000000;
+  box-shadow: 0px 6px 0px 0px #000000;
+  font-family: "Bungee", "Arial Black", sans-serif;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 200px;
+}
+
+.final-score-label {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 12px 24px;
+  text-align: center;
+  background: #e77575;
+}
+
+.final-score-value {
+  font-size: 3rem;
+  line-height: 1;
+  padding: 16px 24px;
+  text-align: center;
+  display: block;
+}
+
+.go-home-btn {
+  font-family: "Bungee", "Arial Black", sans-serif;
+  font-size: 1.2rem;
+  color: #fff;
+  background: #4ecdc4;
+  border: 3px solid #000000;
+  border-radius: 50px;
+  padding: 16px 48px;
+  cursor: pointer;
+  box-shadow: 0px 6px 0px 0px #000000;
+  transition: all 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.go-home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 8px 0px 0px #000000;
+  background: #5fe0d7;
+}
+
+.go-home-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0px 2px 0px 0px #000000;
+}
+
+/* Responsive Game Over */
+@media (max-width: 768px) {
+  .game-over-content {
+    gap: 24px;
+  }
+
+  .final-score-box {
+    min-width: 160px;
+  }
+
+  .final-score-label {
+    font-size: 0.85rem;
+    padding: 10px 20px;
+  }
+
+  .final-score-value {
+    font-size: 2.5rem;
+    padding: 12px 20px;
+  }
+
+  .go-home-btn {
+    font-size: 1rem;
+    padding: 14px 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-over-content {
+    gap: 20px;
+  }
+
+  .final-score-box {
+    min-width: 140px;
+    border-radius: 18px;
+  }
+
+  .final-score-label {
+    font-size: 0.75rem;
+    padding: 8px 16px;
+  }
+
+  .final-score-value {
+    font-size: 2rem;
+    padding: 10px 16px;
+  }
+
+  .go-home-btn {
+    font-size: 0.9rem;
+    padding: 12px 28px;
+    border-radius: 40px;
+  }
+}
+
+/* ============================================================================
+   Score Display (Helix Jump Style)
+   ============================================================================ */
+.score-display {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 130px;
+  max-width: 130px;
+  background: #b34a42;
+  padding: 0;
+  border-radius: 24px;
+  border: 2px solid #000000;
+  box-shadow: 0px 4px 0px 0px #000000;
+  font-family: "Bungee", "Arial Black", sans-serif;
+  color: #fff;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  align-items: stretch;
+  gap: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.score-label {
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  text-align: center;
+  background: #e77575;
+}
+
+.score-value {
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1;
+  padding: 6px 12px;
+  text-align: center;
+  display: block;
+}
+
+.score-display.hidden {
+  display: none;
+}
+
+/* Score pulse animation */
+@keyframes scorePulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.score-display.pulse .score-value {
+  animation: scorePulse 0.4s ease-out;
+}
+
+/* ============================================================================
+   Timer Display (Helix Jump Style)
+   ============================================================================ */
+.timer-display {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  left: auto;
+  width: 130px;
+  max-width: 130px;
+  background: #b34a42;
+  padding: 0;
+  border-radius: 24px;
+  border: 2px solid #000000;
+  box-shadow: 0px 4px 0px 0px #000000;
+  font-family: "Bungee", "Arial Black", sans-serif;
+  color: #fff;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  align-items: stretch;
+  gap: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.timer-label {
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  text-align: center;
+  background: #e77575;
+}
+
+.timer-value {
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1;
+  padding: 6px 12px;
+  text-align: center;
+}
+
+.timer-display.hidden {
+  display: none;
+}
+
+/* Timer warning state (30 seconds or less) */
+.timer-display.warning {
+  background: #d4a535;
+  animation: timerPulse 1s ease-in-out infinite;
+}
+
+.timer-display.warning .timer-label {
+  background: #e8c36a;
+}
+
+/* Timer danger state (10 seconds or less) */
+.timer-display.danger {
+  background: #c0392b;
+  animation: timerPulse 0.5s ease-in-out infinite;
+}
+
+.timer-display.danger .timer-label {
+  background: #e74c3c;
+}
+
+@keyframes timerPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Score change animation */
+.score-popup {
+  position: fixed;
+  font-size: 2rem;
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 100;
+  animation: scorePopup 0.8s ease-out forwards;
+}
+
+.score-popup.positive {
+  color: #4ecdc4;
+  text-shadow: 0 0 10px rgba(78, 205, 196, 0.8);
+}
+
+.score-popup.negative {
+  color: #ff6b6b;
+  text-shadow: 0 0 10px rgba(255, 107, 107, 0.8);
+}
+
+@keyframes scorePopup {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(1.2);
+  }
+}
+
+canvas {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  background: transparent;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .score-display {
+    top: 10px;
+    left: 10px;
+    width: 100px;
+    max-width: 100px;
+  }
+
+  .score-label,
+  .timer-label {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+
+  .score-value,
+  .timer-value {
+    font-size: 1.2rem;
+    padding: 4px 10px;
+  }
+
+  .timer-display {
+    top: 10px;
+    right: 10px;
+    width: 100px;
+    max-width: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .score-display,
+  .timer-display {
+    width: 85px;
+    max-width: 85px;
+    border-radius: 18px;
+  }
+
+  .score-label,
+  .timer-label {
+    font-size: 0.6rem;
+    padding: 3px 8px;
+  }
+
+  .score-value,
+  .timer-value {
+    font-size: 1rem;
+    padding: 3px 8px;
+  }
+
+  .score-popup {
+    font-size: 1.5rem;
+  }
+}
